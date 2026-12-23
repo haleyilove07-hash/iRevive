@@ -9,9 +9,11 @@ run_ssh_command() {
   ./device/sshpass -p 'alpine' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@localhost -p2222 "$@"
 }
 
+copy_failed=0
+
 copy_files() {
   ./device/sshpass -p 'alpine' scp -rP 2222 -o StrictHostKeyChecking=no root@localhost:"$1" ./files/ \
-    || show_dialog error "Failed to copy $2"
+    || { show_dialog error "Failed to copy $2"; copy_failed=1; }
 }
 
 mkdir -p ./files
@@ -29,7 +31,9 @@ copy_files "/mnt2/wireless/Library/Preferences/com.apple.commcenter.device_speci
 
 run_ssh_command '/sbin/reboot' || show_dialog error "Failed to reboot"
 
-show_dialog info "Activation files saved!"
+if [ "$copy_failed" -eq 0 ]; then
+  show_dialog info "Activation files saved!"
+fi
 
 kill %1 > /dev/null 2>&1
 
