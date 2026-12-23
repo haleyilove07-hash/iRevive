@@ -1,17 +1,19 @@
+#!/bin/bash
+
 rm -rf ~/.ssh/known_hosts
 
 # Change the current working directory
-cd "`dirname "$0"`"
+cd "$(dirname "$0")" || exit
+source ./device/dialog.sh
 
 ./device/iproxy 4444:44 > /dev/null 2>&1 &
+IPROXY_PID=$!
+trap 'kill "$IPROXY_PID" >/dev/null 2>&1 || true' EXIT
 
 
 echo "Mounting"
-./device/sshpass -p 'alpine' ssh -o StrictHostKeyChecking=no -p 4444 "root@localhost" 'mount -o rw,union,update /'
-
-if [ $? -ne 0 ]; then
-  osascript -e 'display dialog "Error: Failed to mount filesystem" with title "Error"'
-fi
+./device/sshpass -p 'alpine' ssh -o StrictHostKeyChecking=no -p 4444 "root@localhost" 'mount -o rw,union,update /' \
+  || show_dialog error "Failed to mount filesystem"
 
 echo "Mounted!"
 
@@ -68,4 +70,4 @@ records=$ACTIVATION_RECORDS/Library/activation_records
 
  ./device/sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 4444 reboot
 
-osascript -e 'display dialog "Activation files restored!" with title "Success"'
+show_dialog info "Activation files restored!"

@@ -28,10 +28,10 @@ os.chdir(script_path)
 
 
 # frame settings
+WIN_W, WIN_H = 800, 600
 root = tk.Tk()
-frame = tk.Frame(root, width="500", height="250")
-frame.pack(fill=BOTH,expand=True)
-#tk.Entry(root).pack(fill='x')
+frame = tk.Frame(root, width=WIN_W, height=WIN_H)
+frame.pack(fill=BOTH, expand=True)
 
 
 
@@ -192,10 +192,10 @@ frame.pack()
 
 #BIG title on program
 mainText = Label(root, text="iRevive",font=('Helveticabold', 24))
-mainText.place(x=310, y=400)
+mainText.place(x=250, y=285)
 
 img2 = Image.open("iRevive.jpg")
-NewIMGSize2 = img2.resize((1000,1000), Image.ANTIALIAS)
+NewIMGSize2 = img2.resize((WIN_W, WIN_H), Image.LANCZOS)
 new_image2 = ImageTk.PhotoImage(NewIMGSize2)
 label = Label(frame, image = new_image2)
 label.place(x=0, y=0)
@@ -203,12 +203,12 @@ label.place(x=0, y=0)
 #label
 my_label2 = Label(frame,
                  text = "passcode Bypass")
-my_label2.place(x=300, y=500)
+my_label2.place(x=240, y=365)
 
 #label
 my_label3 = Label(frame,
                  text = "ver 1.1")
-my_label3.place(x=10, y=700)
+my_label3.place(x=12, y=545)
 
 
 
@@ -216,46 +216,48 @@ cButton1 = tk.Button(frame,
                    text="bypass ios 14-16.5",
                    command=show_popup2,
                    state="normal")
-cButton1.place(x=270, y=600)
+cButton1.place(x=216, y=440)
 cButton6 = tk.Button(frame,
                  text="exit recovery",
                  command=exitRecMode,
                  state="normal")
-cButton6.place(x=780, y=10)
+cButton6.place(x=640, y=15)
 cButton7 = tk.Button(frame,
                    text="start checkra1n",
                    command=startcheckra1n,
                    state="normal")
-cButton7.place(x=700, y=400)
+cButton7.place(x=560, y=290)
 cButton9 = tk.Button(frame,
                    text="start palera1n",
                    command=show_popup,
                    state="normal")
-cButton9.place(x=50, y=400)
+cButton9.place(x=40, y=290)
 cButton10 = tk.Button(frame,
                    text="Ramdisk(ios 14-16)",
                    command=ramdisk,
                    state="normal")
-cButton10.place(x=200, y=20)
+cButton10.place(x=160, y=15)
 cButton10 = tk.Button(frame,
                    text="Exit Ramdisk",
                    command=exit,
                    state="normal")
-cButton10.place(x=400, y=20)
+cButton10.place(x=340, y=15)
 
 
 cbeginExploit2 = tk.Button(frame,
                    text="Twitter!",
                    command=opentwitter,
                    state="normal")
-cbeginExploit2.place(x=850, y=700)
+cbeginExploit2.place(x=680, y=540)
 
-
-root.geometry("1000x800")
 
 root.resizable(False, False)
-
-root.eval('tk::PlaceWindow . center')
+root.update_idletasks()
+screen_w = root.winfo_screenwidth()
+screen_h = root.winfo_screenheight()
+pos_x = max(0, (screen_w - WIN_W) // 2)
+pos_y = max(0, (screen_h - WIN_H) // 2)
+root.geometry(f"{WIN_W}x{WIN_H}+{pos_x}+{pos_y}")
 
 
 root.mainloop()
